@@ -1,0 +1,13 @@
+import tilelang.testing
+
+import example_vertical_slash_sparse_attn
+
+
+@tilelang.testing.skip_on_hpcc
+@tilelang.testing.requires_cuda
+def test_vs_sparse_attn():
+    example_vertical_slash_sparse_attn.main()
+
+
+if __name__ == "__main__":
+    tilelang.testing.main()

@@ -1,0 +1,12 @@
+import tilelang.testing
+import example_vertical_slash_sparse_attn
+
+
+def regression_example_vertical_slash_sparse_attn():
+    tilelang.testing.process_func(example_vertical_slash_sparse_attn.run_regression_perf)
+
+
+if __name__ == "__main__":
+    # @FIXME: Not supported for HPCC target now.
+    # tilelang.testing.regression()
+    pass
