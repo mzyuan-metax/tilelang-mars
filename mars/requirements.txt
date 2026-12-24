@@ -1,0 +1,15 @@
+# tilelang-mars 运行依赖（精确版本，单一事实源；mars/ 目录允许保留 SDK 版本标识）
+# 安装：bash mars/scripts/install_deps.sh（离线感知：真机用 WHEELHOUSE=<dir> 离线安装）
+# 说明：torch / tilelang / apache-tvm-ffi 为 Mars 栈配对构建物，需从对应 wheel 源安装；
+#       tilelang 亦可由本仓源码构建（USE_HPCC=1，见 AGENTS.md「构建」节）。
+torch==2.13.0+mars3.10.2.6
+apache-tvm-ffi==0.1.11+hpcc
+tilelang==0.1.13+mars3.10.2.6
+cloudpickle==3.1.3
+ml-dtypes==0.7.0
+numpy==2.5.5
+psutil==7.2.2
+torch-c-dlpack-ext==0.1.5
+tqdm==4.70.2
+typing-extensions==4.16.0
+z3-solver==4.15.4.0
