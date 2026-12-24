@@ -76,7 +76,13 @@ def compile_hpcc(
     """Compile HPCC code with HCRTC."""
 
     file_name = "tvm_kernels"
-    tilelang_include = Path(__file__).resolve().parents[2] / "src"
+    # Template include dir differs by layout: installed wheel maps src/ under
+    # the package (tilelang/src, see pyproject scikit-build mapping), while a
+    # source checkout keeps it at the repo root. Prefer the package-local one
+    # when present, else fall back to the repo-root one.
+    _pkg_src = Path(__file__).resolve().parents[1] / "src"
+    _repo_src = Path(__file__).resolve().parents[2] / "src"
+    tilelang_include = _pkg_src if _pkg_src.is_dir() else _repo_src
     hpcc_include = Path(os.environ.get("HPCC_PATH", "/opt/hpcc")) / "include"
     final_options = ["-std=c++17", f"-I{tilelang_include}", f"-I{hpcc_include}"]
 
