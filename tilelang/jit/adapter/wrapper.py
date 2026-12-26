@@ -867,15 +867,12 @@ class TLHPCCSourceWrapper(TLCUDASourceWrapper):
 
                 call_args = ", ".join(args_list)
 
-                kernel_code = KERNEL_LAUNCH_FUNC_CODE.format(
-                    grid_str,
-                    block_str,
-                    smem_str,
-                    call_args,
-                    function_name,
-                )
-
-                kernel_launch_code += kernel_code
+                # HPCC: htcore has no CUDA PDL launch API (cudaLaunchConfig_t /
+                # cudaLaunchAttributeProgrammaticStreamSerialization / cudaLaunchKernelEx).
+                # Fall back to a regular <<<>>> launch: PDL degrades to a launch-time
+                # no-op (device-side grid-dependency sync is already handled in codegen),
+                # correctness is preserved.
+                kernel_launch_code += f"\t{function_name}<<<{grid_str}, {block_str}, {smem_str}, stream>>>({call_args});\n"
                 kernel_launch_code += f'\tTILELANG_CHECK_LAST_ERROR("{function_name}");\n'
 
             else:
