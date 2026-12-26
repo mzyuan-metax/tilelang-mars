@@ -122,6 +122,7 @@ md5 一致；VERSION 口径 `0.1.13+mars3.10.2.6`；`libmpi.so.40` 位于 `$HPCC
    TF32 级容差对拍（`mars/tests/test_03_kernels.py`），已知限制如实入清单
    （`mars/reports/ops-coverage.md` 不支持项 5）。torch 侧 oracle 注意关闭
    `allow_tf32` 防 TF32 伪差。
+3. **HPCC 后端 PDL kernel 的 host launcher 曾生成 CUDA launch API（已修复）**：现象——使用 `T.pdl_sync`/`T.pdl_trigger` 的 kernel 经 source wrapper 编译报 htcc 失败（生成码含 `cudaLaunchKernelEx` + `cudaLaunchAttributeProgrammaticStreamSerialization`，htcc 工具链无此 CUDA PDL launch API）；根因——`TLHPCCSourceWrapper.create_dispatch_func` 的 `pdl_sync_map` 分支复用 CUDA `KERNEL_LAUNCH_FUNC_CODE` 模板；规避/修复——已改为 HPCC 原生 `<<<>>>` launch（PDL 在 launch 时退化为 no-op，设备侧 grid-dependency sync 已由 codegen 处理，正确性不变）；验证——依赖方推理 kernel 集 53/53 jit entry 真卡编译通过 + mars/tests 13/13 回归。
 
 ## 关键口径（迁移已固化，改动前必读）
 
